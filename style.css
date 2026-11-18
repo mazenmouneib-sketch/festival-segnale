@@ -3,8 +3,10 @@
   --colore-primario-scuro: #173f32;
   --colore-sfondo: #f5f2e9;
   --colore-testo: #202923;
-  --font-testo: Arial, Helvetica, sans-serif;
+  --font-testo: "Inter", Arial, sans-serif;
   --font-titoli: Georgia, "Times New Roman", serif;
+
+  
 }
 
 * {
@@ -42,6 +44,10 @@ a:focus-visible {
 .site-header {
   padding: 1.25rem 0;
   border-bottom: 4px solid var(--colore-primario);
+  position: sticky;
+  top: 0;
+  background: var(--colore-sfondo);
+  z-index: 100;
 }
 
 .brand {
@@ -62,6 +68,10 @@ a:focus-visible {
 
 nav {
   margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
 }
 
 nav a {
@@ -391,5 +401,18 @@ h3 {
 @media (min-width: 768px) and (max-width: 1023px) {
   .address-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 600px) {
+  .event-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
   }
 }
