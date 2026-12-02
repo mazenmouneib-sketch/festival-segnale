@@ -416,3 +416,15 @@ h3 {
     gap: 1rem;
   }
 }
+/* Griglia desktop: prevale sulla regola per tablet. */
+@media (min-width: 1024px) {
+  .event-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.event-card { min-width: 0; }
+#event-status, #meteo-stato { overflow-wrap: anywhere; }
+
+/* Notizie: stessi colori e bordi delle schede del sito. */
+.notizie-list { list-style: none; padding: 0; display: grid; gap: 1rem; }
+.notizie-list li { background: white; border: 1px solid #b7c0b7; border-radius: .75rem; padding: 1.25rem; overflow-wrap: anywhere; }
+.notizie-list .event-meta { margin: 0; }
+.notizie-list h3 { margin-bottom: 0; }

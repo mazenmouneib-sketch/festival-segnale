@@ -117,39 +117,34 @@
         <li><strong>Mirafiori:</strong> <a href="https://www.icis.it/wp-content/uploads/2024/10/L2300-CENTRO-DESIGN-anteprima.jpg" target="_blank" rel="noopener noreferrer">ICIS</a>.</li>
       </ul>
     </section>
--->
+
     <section class="content-section">
       <h2 id="titolo-organizzazione">Come orientarsi</h2>
       <p class="reading-text">Gli appuntamenti sono distribuiti tra venerdì 12 e sabato 13 giugno. Prima di partecipare, verifica nel <a href="programma.html">Programma</a> l'orario e la sede dell'attività che ti interessa.</p>
       <p class="reading-text">Festival, sedi ed eventi sono inventati per questa esercitazione. Le fotografie sono utilizzate come riferimento visivo e non costituiscono indicazioni di accesso o indirizzi ufficiali.</p>
       <a class="button-link" href="programma.html">Consulta il programma</a>
     </section>
+
+-->
+    <section class="content-section" aria-labelledby="titolo-meteo">
+      <h2 id="titolo-meteo">Meteo a Torino adesso</h2>
+      <p class="reading-text">Queste sono le condizioni meteo di oggi, non la previsione per le date del festival.</p>
+      <div class="address-card">
+        <p id="meteo-stato" role="status">Caricamento del meteo…</p>
+        <div id="meteo-dati" hidden>
+          <p><strong>Temperatura:</strong> <span id="meteo-temperatura"></span></p>
+          <p><strong>Vento:</strong> <span id="meteo-vento"></span></p>
+          <p><strong>Ora del dato (Torino):</strong> <span id="meteo-ora"></span></p>
+        </div>
+        <p>Dati meteo: <a href="https://open-meteo.com/">Open-Meteo</a>, licenza <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer"><div class="container"><p>Segnale · Progetto didattico · Festival immaginario</p></div></footer>
 
   <script src="https://cdn.jsdelivr.net/npm/swiper@14.4.0/swiper-bundle.min.js"></script>
-  <script>
-    const venueCounter = document.querySelector(".venue-current");
-
-    const venueSwiper = new Swiper(".venue-swiper", {
-      slidesPerView: 1,
-      spaceBetween: 24,
-      loop: false,
-      autoplay: false,
-      navigation: {
-        nextEl: ".venue-next",
-        prevEl: ".venue-prev"
-      },
-      on: {
-        init: function () {
-          venueCounter.textContent = this.realIndex + 1;
-        },
-        slideChange: function () {
-          venueCounter.textContent = this.realIndex + 1;
-        }
-      }
-    });
-  </script>
+  <script src="galleria.js"></script>
+  <script src="meteo.js"></script>
 </body>
 </html>
