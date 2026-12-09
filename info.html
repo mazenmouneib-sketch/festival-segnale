@@ -6,6 +6,7 @@
   <title>Info e luoghi — Segnale</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@14.4.0/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
@@ -30,84 +31,34 @@
 
     <section class="content-section" aria-labelledby="titolo-sedi">
       <h2 id="titolo-sedi">Le sedi del festival</h2>
-
-      <div class="venue-slider">
+      <p id="sedi-stato" class="reading-text" role="status">Caricamento delle sedi…</p>
+      <div class="venue-slider" id="galleria-sedi" hidden>
         <div class="swiper venue-swiper" aria-label="Fotografie delle sedi del festival">
-          <div class="swiper-wrapper">
-            <figure class="swiper-slide venue-slide">
-              <img src="assets/luoghi/mirafiori.jpg" alt="Edificio del complesso di Mirafiori, con struttura esterna rossa e facciate vetrate" width="1200" height="675">
-              <figcaption>
-                <h3>Mirafiori</h3>
-                <p>Una sede dal carattere contemporaneo, riconoscibile per la struttura architettonica rossa e le ampie superfici vetrate.</p>
-              </figcaption>
-            </figure>
-
-            <figure class="swiper-slide venue-slide">
-              <img src="assets/luoghi/politecnico-valentino.jpg" alt="Cortile del Castello del Valentino, con le facciate storiche del complesso" width="1200" height="675">
-              <figcaption>
-                <h3>Politecnico - Valentino</h3>
-                <p>Il complesso del Valentino accoglie i visitatori in un contesto storico, tra architetture monumentali e spazi aperti.</p>
-              </figcaption>
-            </figure>
-
-            <figure class="swiper-slide venue-slide">
-              <img src="assets/luoghi/sede-centrale.jpg" alt="Facciata dell'edificio della sede centrale, affacciata sulla strada" width="1200" height="675">
-              <figcaption>
-                <h3>Sede centrale</h3>
-                <p>Un edificio urbano che si affaccia sulla città e costituisce il terzo punto di riferimento del festival.</p>
-              </figcaption>
-            </figure>
-          </div>
+          <div class="swiper-wrapper" id="galleria-elenco"></div>
         </div>
-
         <div class="venue-controls" aria-label="Comandi per scorrere le sedi">
           <button class="venue-button venue-prev" type="button" aria-label="Mostra la sede precedente">Precedente</button>
-          <p class="venue-counter" aria-live="polite"><span class="venue-current">1</span> / 3</p>
+          <p class="venue-counter" aria-live="polite"><span class="venue-current">1</span> / <span id="venue-total">0</span></p>
           <button class="venue-button venue-next" type="button" aria-label="Mostra la sede successiva">Successivo</button>
         </div>
       </div>
     </section>
 
-
     <section class="content-section" aria-labelledby="titolo-mappa">
       <h2 id="titolo-mappa">Mappa delle sedi</h2>
-      <p class="reading-text">Esplora la posizione delle tre sedi di riferimento del festival sulla mappa interattiva.</p>
-      <div class="map-embed">
-        <iframe
-          id="mappa-sedi"
-          title="Mappa delle tre sedi di riferimento per il festival Segnale a Torino"
-          src="https://umap.openstreetmap.fr/it/map/segnale-sedi-del-festival-immaginario_1479665?scaleControl=false&amp;miniMapControl=false&amp;scrollWheelZoom=false&amp;zoomControl=true&amp;editMode=disabled&amp;moreControl=true&amp;searchControl=null&amp;tilelayersControl=null&amp;embedControl=null&amp;datalayersControl=true&amp;onLoadPanel=none&amp;captionBar=false&amp;captionMenus=true#12/45.0465/7.6528"
-          loading="lazy"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <p class="map-fullscreen">
-        <a href="https://umap.openstreetmap.fr/it/map/segnale-sedi-del-festival-immaginario_1479665?scaleControl=false&amp;miniMapControl=false&amp;scrollWheelZoom=true&amp;zoomControl=true&amp;editMode=disabled&amp;moreControl=true&amp;searchControl=null&amp;tilelayersControl=null&amp;embedControl=null&amp;datalayersControl=true&amp;onLoadPanel=none&amp;captionBar=false&amp;captionMenus=true#12/45.0465/7.6528" target="_blank" rel="noopener noreferrer">Visualizza la mappa a schermo intero</a>
-      </p>
+      <p class="reading-text">Esplora la posizione delle sedi del festival sulla mappa interattiva.</p>
+      <p id="mappa-stato" role="status">Caricamento della mappa…</p>
+      <div class="map-embed" id="mappa-sedi" role="region" aria-label="Mappa delle sedi del festival a Torino" hidden></div>
+      <p class="map-fullscreen">Dati cartografici: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>
     </section>
 
     <section class="content-section" aria-labelledby="titolo-indirizzi">
       <h2 id="titolo-indirizzi">Indirizzi delle sedi</h2>
-      <p class="reading-text">Puoi consultare gli indirizzi e aprire le indicazioni stradali per raggiungere ciascuna sede.</p>
-      <div class="address-grid">
-        <article class="address-card">
-          <h3>Sede centrale</h3>
-          <p>Corso Duca degli Abruzzi 24, Torino</p>
-          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Corso+Duca+degli+Abruzzi+24%2C+Torino" target="_blank" rel="noopener noreferrer">Indicazioni stradali per la sede centrale</a>
-        </article>
-        <article class="address-card">
-          <h3>Politecnico al Valentino</h3>
-          <p>Viale Mattioli 39, Torino</p>
-          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Viale+Mattioli+39%2C+Torino" target="_blank" rel="noopener noreferrer">Indicazioni stradali per il Valentino</a>
-        </article>
-        <article class="address-card">
-          <h3>Sede di Mirafiori</h3>
-          <p>Corso Luigi Settembrini 178, Torino</p>
-          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Corso+Luigi+Settembrini+178%2C+Torino" target="_blank" rel="noopener noreferrer">Indicazioni stradali per Mirafiori</a>
-        </article>
-      </div>
+      <p class="reading-text">Consulta gli indirizzi, le indicazioni stradali e gli appuntamenti ospitati in ciascuna sede.</p>
+      <p id="indirizzi-stato" role="status">Caricamento degli indirizzi…</p>
+      <div class="address-grid" id="indirizzi-elenco"></div>
     </section>
-    
+
 <!-- 
     <section class="content-section photo-credits" aria-labelledby="titolo-fonti">
       <h2 id="titolo-fonti">Fonti delle fotografie</h2>
@@ -144,7 +95,13 @@
   <footer class="site-footer"><div class="container"><p>Segnale · Progetto didattico · Festival immaginario</p></div></footer>
 
   <script src="https://cdn.jsdelivr.net/npm/swiper@14.4.0/swiper-bundle.min.js"></script>
-  <script src="galleria.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="config.js"></script>
+  <script src="database.js"></script>
+  <script src="galleria.js?v=3"></script>
+  <script src="mappa.js"></script>
+  <script src="sedi.js"></script>
   <script src="meteo.js"></script>
 </body>
 </html>

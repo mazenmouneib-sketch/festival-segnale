@@ -4,8 +4,8 @@
       const griglia = document.querySelector("#event-grid");
       try {
         const [eventi, sedi] = await Promise.all([
-          leggiCSV(FONTI_CSV.eventi, ["id", "titolo", "data", "orario", "categoria", "descrizione", "immagine", "immagine_alt", "sede_id"]),
-          leggiCSV(FONTI_CSV.sedi, ["id", "nome", "indirizzo"])
+          leggiTabella("eventi"),
+          leggiTabella("sedi")
         ]);
         if (eventi.length === 0) {
           stato.textContent = "Nessun evento in programma.";
@@ -16,7 +16,7 @@
         });
         const frammento = document.createDocumentFragment();
         for (const evento of eventi) {
-          const sede = sedi.find(s => s.id.trim() === evento.sede_id.trim());
+          const sede = sedi.find(s => s.id === evento.sede_id);
           const scheda = document.createElement("article");
           scheda.className = "event-card";
           const immagine = document.createElement("img");
@@ -47,7 +47,7 @@
         stato.textContent = "";
         stato.hidden = true;
       } catch (errore) {
-        stato.textContent = "Impossibile caricare il programma. Verifica gli indirizzi CSV pubblicati su Google Sheets e ricarica la pagina.";
+        stato.textContent = "Impossibile caricare il programma. Verifica il collegamento a Supabase e i permessi di lettura, poi ricarica la pagina.";
         console.error(errore);
       }
     }
